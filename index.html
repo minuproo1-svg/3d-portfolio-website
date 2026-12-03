@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ixelora | Digital Agency</title>
+<meta name="description" content="Ixelora is a digital agency. We help brands grow online with websites, AI automation and content.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Crimson+Pro:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ INTRO / MAIN SCENE: deep sea ============ -->
+<main id="intro" aria-label="Ixelora">
+  <svg id="seaSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A deep sea anglerfish with a glowing lure, and a small submarine">
+    <defs>
+      <linearGradient id="gTooth" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d9d2b4"/><stop offset=".25" stop-color="#f7f3df"/><stop offset=".75" stop-color="#e6efe9" stop-opacity=".95"/><stop offset="1" stop-color="#bfe3e6" stop-opacity=".55"/>
+      </linearGradient>
+      <linearGradient id="gStump" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#cfc7a6"/><stop offset="1" stop-color="#efe9d2"/>
+      </linearGradient>
+      <radialGradient id="gLure">
+        <stop offset="0" stop-color="#ffffff"/><stop offset=".16" stop-color="#c4fcff"/>
+        <stop offset=".4" stop-color="#34d9f5" stop-opacity=".5"/><stop offset="1" stop-color="#0aa4d6" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="gFlame">
+        <stop offset="0" stop-color="#fff6c8"/><stop offset=".4" stop-color="#ffb347"/><stop offset="1" stop-color="#ff4a1c" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="gPopGlass" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+
+    <g id="world">
+      <g id="fish">
+        <g id="tail"><image href="img/fin_tail.webp" x="380" y="40" width="1220" height="780"/></g>
+        <g id="dorsal"><image href="img/fin_dorsal.webp" x="380" y="40" width="1220" height="780"/></g>
+        <image href="img/body.webp" x="380" y="40" width="1220" height="780"/>
+        <image id="mouthIn" href="img/mouth.webp" x="380" y="40" width="1220" height="780" opacity="0"/>
+        <circle id="mouthGlow" cx="700" cy="660" r="280" fill="url(#gLure)" opacity="0" style="mix-blend-mode:screen"/>
+        <g id="jaw"><image href="img/jaw.webp" x="380" y="40" width="1220" height="780"/></g>
+        <g id="stumps"></g>
+        <g id="upperTeeth"></g>
+        <circle id="glow" cx="330" cy="150" r="230" fill="url(#gLure)" opacity="0" style="mix-blend-mode:screen"/>
+        <circle id="bulb" cx="330" cy="150" r="19" fill="#eaffff" opacity="0"/>
+      </g>
+
+      <!-- submarine -->
+      <g id="subWrap" transform="translate(-700 0)">
+        <g id="subG" transform="translate(140 540) scale(.62)">
+          <g id="flame" transform="translate(-132 0) scale(0 1)">
+            <path d="M0 0 C -30 -26 -110 -22 -190 0 C -110 22 -30 26 0 0 Z" fill="url(#gFlame)"/>
+          </g>
+          <image href="img/sub.webp" x="-240" y="-120" width="450" height="240"/>
+        </g>
+        <circle id="subGlow" cx="190" cy="540" r="200" fill="url(#gLure)" opacity="0" style="mix-blend-mode:screen"/>
+      </g>
+
+      <!-- Launch button -->
+      <g id="popup" transform="translate(190 440) scale(0)" tabindex="0" role="button" aria-label="Launch the submarine" style="cursor:pointer;outline:none">
+        <line x1="0" y1="26" x2="0" y2="64" stroke="#59e3ff" stroke-width="1.5" stroke-dasharray="3 4" opacity=".8"/>
+        <circle cx="0" cy="68" r="3.5" fill="#59e3ff"/>
+        <rect x="-98" y="-27" width="196" height="54" rx="27" fill="#04161e" fill-opacity=".84" stroke="#59e3ff" stroke-opacity=".8" stroke-width="1.5"/>
+        <rect x="-98" y="-27" width="196" height="54" rx="27" fill="url(#gPopGlass)"/>
+        <circle id="popRing" cx="-68" cy="0" r="6" fill="none" stroke="#59e3ff" stroke-width="1.5"/>
+        <circle cx="-68" cy="0" r="4" fill="#59e3ff"/>
+        <text x="-4" y="5.5" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="15" letter-spacing="4.5" fill="#d9f8ff">LAUNCH</text>
+        <path d="M54 -6 L64 0 L54 6" stroke="#59e3ff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <g id="fx"></g>
+    </g>
+  </svg>
+  <div id="dark"></div>
+
+  <div id="menuBrand">IXELORA <span>Digital Agency</span></div>
+  <nav id="mouthMenu" aria-label="Main menu">
+    <button class="orb" data-go="about" style="--c:#59e3ff;--i:0" type="button">
+      <span class="o-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-4 4-6 7.500-6s6.700 2 7.500 6"/></svg></span>
+      <span class="o-t">About Us</span>
+    </button>
+    <button class="orb" data-go="restaurant" style="--c:#ff8a4c;--i:1" type="button">
+      <span class="o-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/></svg></span>
+      <span class="o-t">Restaurant</span>
+    </button>
+    <button class="orb" data-go="fitness" style="--c:#c6ff3d;--i:2" type="button">
+      <span class="o-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></span>
+      <span class="o-t">Fitness Studio</span>
+    </button>
+    <button class="orb" data-go="contact" style="--c:#b497ff;--i:3" type="button">
+      <span class="o-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.500 7.500 12 13l8.500-5.500"/></svg></span>
+      <span class="o-t">Contact Us</span>
+    </button>
+  </nav>
+  <button id="replay" type="button">↻ Replay intro</button>
+  <button id="skip" type="button">Skip intro →</button>
+</main>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="view page" aria-label="About us">
+  <div class="blobs" aria-hidden="true"><i style="--c:#59e3ff;left:-8%;top:-10%"></i><i style="--c:#8b7bff;right:-10%;top:30%"></i><i style="--c:#ff6b4a;left:20%;bottom:-18%"></i></div>
+  <header class="topbar">
+    <button class="back" data-go="hub" type="button">← Back</button>
+    <div class="brand">IXELORA</div>
+  </header>
+  <div class="wrap">
+    <p class="eyebrow">About us</p>
+    <h1 class="big">We help brands go from <em>unseen</em> to <em>unforgettable</em>.</h1>
+    <p class="lead">Ixelora is a small, hands-on digital agency. We design websites, build AI automation and create content that gets noticed. You talk directly to the person building your project, so nothing gets lost along the way.</p>
+
+    <div class="stats">
+      <div class="stat" style="--c:#59e3ff"><b>Free</b><span>Design preview before you pay</span></div>
+      <div class="stat" style="--c:#ffc857"><b>24h</b><span>Typical reply time</span></div>
+      <div class="stat" style="--c:#ff6b4a"><b>1-on-1</b><span>You chat directly with your builder</span></div>
+      <div class="stat" style="--c:#b497ff"><b>Global</b><span>Clients welcome from any country</span></div>
+    </div>
+
+    <div class="cards3">
+      <article class="card" style="--c:#59e3ff"><span class="num">01</span><h3>Websites</h3><p>Fast, modern and mobile-ready sites, from clean simple pages to immersive interactive experiences that make visitors stop and look.</p></article>
+      <article class="card" style="--c:#ff6b4a"><span class="num">02</span><h3>AI Automation</h3><p>Smart systems that save you hours: automatic replies, lead follow-ups and outreach that runs while you focus on your business.</p></article>
+      <article class="card" style="--c:#b497ff"><span class="num">03</span><h3>Content</h3><p>Short videos, edits and visuals built to grab attention and help your brand look professional everywhere online.</p></article>
+    </div>
+
+    <h2 class="h2">How we work</h2>
+    <ol class="steps">
+      <li><b>Tell us your goal.</b><span>A short chat about your business and what you want more of: customers, bookings or sales.</span></li>
+      <li><b>See a preview.</b><span>We design your idea first, so you can react to something real before anything is final.</span></li>
+      <li><b>Launch &amp; grow.</b><span>You approve, we launch, and we stay around to improve things as your business grows.</span></li>
+    </ol>
+
+    <div class="cta-row">
+      <button class="btn" data-go="contact" type="button">Start a project</button>
+      <button class="btn ghost" data-go="restaurant" type="button">See a sample</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="view page" aria-label="Contact us">
+  <div class="blobs" aria-hidden="true"><i style="--c:#8b7bff;left:-10%;top:5%"></i><i style="--c:#59e3ff;right:-8%;bottom:-10%"></i><i style="--c:#ff6b4a;right:25%;top:-18%"></i></div>
+  <header class="topbar">
+    <button class="back" data-go="hub" type="button">← Back</button>
+    <div class="brand">IXELORA</div>
+  </header>
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Contact us</p>
+      <h1 class="big">Let's build something people <em>remember</em>.</h1>
+      <p class="lead">Tell us about your business and what you have in mind. We reply personally, usually within a day.</p>
+      <ul class="contact-list">
+        <li><span>Instagram</span><a id="cInsta" href="#" target="_blank" rel="noopener">@instagram</a></li>
+        <li id="cEmailRow"><span>Email</span><a id="cEmail" href="#">email</a></li>
+        <li id="cWaRow" hidden><span>WhatsApp</span><a id="cWa" href="#" target="_blank" rel="noopener">chat</a></li>
+      </ul>
+    </div>
+    <form id="cForm" class="glass form" autocomplete="on">
+      <label>Your name<input name="name" required placeholder="Jane Smith"></label>
+      <label>Your email<input name="email" type="email" required placeholder="jane@business.com"></label>
+      <label>Business type
+        <select name="type"><option>Restaurant / Cafe</option><option>Fitness / Gym</option><option>Salon / Spa</option><option>Shop / Store</option><option>Other</option></select>
+      </label>
+      <label>What do you need?<textarea name="msg" rows="4" placeholder="A website, automation, videos... tell us a little."></textarea></label>
+      <button class="btn" type="submit">Send message</button>
+      <p class="fine">We'll get back to you personally and talk about the details together.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ RESTAURANT ============ -->
+<section id="restaurant" class="view" aria-label="Restaurant sample">
+  <div class="rs-stage" id="rStage">
+    <canvas id="rCanvas"></canvas>
+    <header class="r-top">
+      <div class="rs-logo">Ember <i>&amp;</i> Spice</div>
+      <nav class="r-nav" aria-hidden="true"><span class="on">Menu</span><span>Our story</span><span>Reserve</span></nav>
+      <button class="back light" data-go="hub" type="button">← Back</button>
+    </header>
+    <div class="rs-info" id="rInfo">
+      <span class="rs-chip" id="rCuisine">Italian</span>
+      <h2 id="rName">Margherita Fire</h2>
+      <p id="rDesc"></p>
+      <div class="rs-buy"><span id="rPrice">$14</span><button class="btn-gold" id="rOrder" type="button">Reserve a table</button></div>
+    </div>
+    <ol class="rs-list" id="rList" aria-label="Menu"></ol>
+    <div class="rs-arrows">
+      <button id="rPrev" type="button" aria-label="Previous dish">←</button>
+      <button id="rNext" type="button" aria-label="Next dish">→</button>
+    </div>
+    <div class="r-hint">Drag to turn the table · tap a plate to bring it forward</div>
+    <div class="r-note">Sample website concept by Ixelora</div>
+  </div>
+</section>
+
+<!-- ============ FITNESS ============ -->
+<section id="fitness" class="view" aria-label="Fitness sample">
+  <div class="f-stage" id="fStage">
+    <div class="f-word">STRONGER</div>
+    <canvas id="fCanvas"></canvas>
+    <header class="r-top">
+      <div class="f-logo">IRONFORM</div>
+      <nav class="r-nav" aria-hidden="true"><span class="on">Home</span><span>Classes</span><span>Trainers</span><span>Join</span></nav>
+      <button class="back light" data-go="hub" type="button">← Back</button>
+    </header>
+    <div class="f-info">
+      <span class="chip lime">Open 5am - 11pm</span>
+      <h2>Train hard.<br>Feel unstoppable.</h2>
+      <p>Strength, cardio and coaching in one studio. Your first week is on us.</p>
+      <button class="btn-lime" id="fJoin" type="button">Claim free week</button>
+    </div>
+    <div class="f-plans">
+      <div class="plan"><b>Basic</b><span class="pr">$19<i>/mo</i></span><small>Gym floor access</small></div>
+      <div class="plan hot"><b>Pro</b><span class="pr">$39<i>/mo</i></span><small>Classes + coaching</small></div>
+      <div class="plan"><b>Elite</b><span class="pr">$69<i>/mo</i></span><small>Personal trainer</small></div>
+    </div>
+    <div class="r-hint">Drag the weight to spin it</div>
+    <div class="r-note">Sample website concept by Ixelora</div>
+  </div>
+</section>
+
+<div id="flash"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="intro.js"></script>
+<script src="restaurant.js"></script>
+<script src="fitness.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
